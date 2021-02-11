@@ -32,6 +32,25 @@ If you would still like to still be able to access the Starlink status page on 1
 
 There is a [reddit thread](https://www.reddit.com/r/Starlink/comments/jvgbt3/starlink_with_pfsense/) on how to use pfSense to do this. 
 
+#### OPNSense
+
+User [/u/rmuck](https://www.reddit.com/r/Starlink/comments/jvgbt3/starlink_with_pfsense/gcqpxve?utm_source=share&utm_medium=web2x&context=3) outlines the following steps for OPNSense:
+
+OPNSense (version 20.7.4) Router Settings to use StarLink app without StarLink Router.
+
+* Create Virtual IP
+  * Interfaces\Virtual IPs\Settings -> Add
+    * Type: IP Alias
+    * Virtual IP Address: 192.168.100.2/24
+    * Interface: Your “WAN” interface
+* Create Outbound NAT (Might have to change Mode to “Manual” or Hybrid outbound NAT rule generation)
+  * Firewall\NAT\Outbound -> Add
+    * Interface: Your “WAN” interface
+    * Source address: Internal Network NET
+    * Destination address: “Single Host or Network” 192.168.100.1/32
+    * Translation/Target: “192.168.100.2()”
+* Reboot OPNSense
+
 #### EdgeOS / Ubiquity
 
 These are example entries in `/config/config.boot` that make the following assumptions:
