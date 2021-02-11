@@ -32,6 +32,49 @@ If you would still like to still be able to access the Starlink status page on 1
 
 There is a [reddit thread](https://www.reddit.com/r/Starlink/comments/jvgbt3/starlink_with_pfsense/) on how to use pfSense to do this. 
 
+#### EdgeOS / Ubiquity
+
+You need to ssh into the router to do this from the command line. The example makes the following assumptions:
+
+* WAN port is eth4
+* You local network is 192.168.1.1/24
+
+```
+interfaces {
+...
+    pseudo-ethernet peth4 {
+        address 192.168.100.2/24
+        description "access to dishy"
+        link eth4
+    }
+}
+service {
+...
+    nat {
+    ...
+        rule 5009 {
+            description dishy
+            destination {
+                address 192.168.100.0/24
+                group {
+                }
+            }
+            log disable
+            outbound-interface peth4
+            outside-address {
+            }
+            protocol all
+            source {
+                address 192.168.1.0/24
+                group {
+                }
+            }
+            type masquerade
+        }
+    }
+}
+
+```
   
 
 ## Related Projects
