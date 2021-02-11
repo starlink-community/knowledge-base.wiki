@@ -4,7 +4,7 @@ This is a collection of information gathered while playing with and learning abo
 
 ## FAQ
 
-A great place to start is the [official FAQ](https://www.starlink.com/faq).
+A great place to start is the [official FAQ](https://www.starlink.com/faq) and [/r/Starlink FAQ](https://www.reddit.com/r/Starlink/wiki/faq). 
 
 ### What is Dishy?
 
