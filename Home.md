@@ -1,6 +1,6 @@
-# Welcome to some unofficial Starlink documentation!
+# Welcome to some unofficial Starlink technical documentation!
 
-This is a collection of information gathered while playing with and learning about our new best friend, Dishy! The plan is to break this page up into smaller pages as we flesh out the core of the content. 
+This is a collection of information gathered while playing with and learning about our new best friend, Dishy! This is specifically focused on technical architecture. The plan is to break this page up into smaller pages as we flesh out the core of the content. 
 
 ## FAQ
 
