@@ -34,7 +34,7 @@ There is a [reddit thread](https://www.reddit.com/r/Starlink/comments/jvgbt3/sta
 
 #### EdgeOS / Ubiquity
 
-You need to ssh into the router to do this from the command line. The example makes the following assumptions:
+These are example entries in `/config/config.boot` that make the following assumptions:
 
 * WAN port is eth4
 * You local network is 192.168.1.1/24
