@@ -28,6 +28,18 @@ If you want to use your own router, simply plug the white cable into the WAN por
 
 If you would still like to still be able to access the Starlink status page on 192.168.100.1, you will be need to do a little additional configuration and it will likely require a slightly more advanced router than the normal home wifi setup. 
 
+In general, you need to make IP address 192.168.100.1 reachable on the WAN port without routing through a gateway. The easiest way to do this on most consumer-grade routers is with a static route, but not all routers support the necessary configuration and the exact instructions will vary by manufacturer and model, but will often be located in an "Advanced" section.
+
+Some users have reported better results using a static route with a 24-bit netmask, so even though only 192.168.100.1 needs to be reachable, the recommended static route configuration is:
+* Network IP: 192.168.100.0
+* Netmask: 255.255.255.0 (or /24 if specified in bits)
+* Gateway: none
+* Interface: WAN (some routers do not allow you to configure this, but work anyway)
+
+The tricky part is usually how to specify no gateway. Some values to try are 0.0.0.0, leaving it blank, 192.168.100.1, and the router's WAN IP address. The router's WAN IP address can change from time to time, so use the others if possible.
+
+The following configurations have been verified to work for specific router brands and/or firmware:
+
 #### pfSense
 
 There is a [reddit thread](https://www.reddit.com/r/Starlink/comments/jvgbt3/starlink_with_pfsense/) on how to use pfSense to do this. 
@@ -95,6 +107,29 @@ service {
 
 ```
   
+#### OpenWRT
+
+This should apply to any router running [OpenWRT](https://openwrt.org/) firmware.
+
+In the LuCI web UI, go to Network -> Static Routes. In the Static IPv4 Routes tab, add a route with the following settings:
+- Interface: wan (or whatever IPv4 interface is connected to the dish)
+- Target: 192.168.100.1
+- IPv4-Netmask: 255.255.255.255
+- IPv4-Gateway: 0.0.0.0
+
+Leave everything else at default values. Save and apply.
+
+Alternatively, if the LuCI UI is not available, you can add the following to your `/etc/config/network` file:
+```
+config route
+        option interface 'wan'
+        option gateway '0.0.0.0'
+        option target '192.168.100.1'
+```
+
+#### NETGEAR Routers
+
+NETGEAR routers running the stock firmware require setting the WAN IP as gateway address. There are specific details along with a screen shot in [this reddit post](https://www.reddit.com/r/Starlink/comments/k52lc6/still_figuring_out_how_to_get_stats_on_my_own/).
 
 ## Related Projects
 
