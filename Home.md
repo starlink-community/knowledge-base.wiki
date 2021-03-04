@@ -14,7 +14,7 @@ Dishy is the starlink dish! Dishy has servos to automatically point themselves t
 
 Starlink includes Dishy, a wifi router and a PoE injector. In its out of the box configuration, all you need to do is plug in the PoE injector and Dishy will automatically orient itself and setup Wifi.  The router is connected to the PoE injector with the "white cable". 
 
-## GPRC info
+## GRPC info
 
 Dishy and the router expose GRPC interfaces, 192.168.100.1:9200 and 192.168.1.1:9000 respectively. They share the same GRPC client, but they they do not both implement all the functions. For example, the router implements GetPing(), but Dishy does not. 
 
