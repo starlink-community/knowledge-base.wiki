@@ -156,6 +156,15 @@ These are example entries in [`config.gateway.json`](https://help.ui.com/hc/en-u
         }
 }
 ```
+
+USG configure commands(EdgeOS should be similar):
+```
+set protocols static table 1 interface-route 192.168.100.1/32 next-hop-interface eth2
+set firewall modify LOAD_BALANCE rule 3000 action modify
+set firewall modify LOAD_BALANCE rule 3000 modify table 1
+set firewall modify LOAD_BALANCE rule 3000 source group network-group corporate_network
+set firewall modify LOAD_BALANCE rule 3000 protocol all
+```
   
 #### OpenWRT
 
