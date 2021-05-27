@@ -106,6 +106,54 @@ service {
 }
 
 ```
+
+#### USG(Unifi Security Gateway) / Ubiquity
+
+These are example entries in [`config.gateway.json`](https://help.ui.com/hc/en-us/articles/215458888) that make the following assumptions:
+
+* WAN port is eth2
+* WAN failover/load balance is enabled(you can just configure the static route in the unifi network controller GUI if WAN failover/load balance is disabled)
+* You local network is network group corporate_network
+
+```
+{
+        "firewall": {
+                "modify": {
+                        "LOAD_BALANCE": {
+                                "rule": {
+                                        "3000": {
+                                                "action": "modify",
+                                                "modify": {
+                                                        "table": "1"
+                                                },
+                                                "protocol": "all",
+                                                "source": {
+                                                        "group": {
+                                                                "network-group": "corporate_network"
+                                                        }
+                                                }
+                                        }
+                                }
+                        }
+                }
+        },
+        "protocols": {
+                "static": {
+                        "table": {
+                                "1": {
+                                        "interface-route": {
+                                                "192.168.100.1/32": {
+                                                        "next-hop-interface": {
+                                                                "eth2": "''"
+                                                        }
+                                                }
+                                        }
+                                }
+                        }
+                }
+        }
+}
+```
   
 #### OpenWRT
 
