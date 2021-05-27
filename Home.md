@@ -65,6 +65,8 @@ OPNSense (version 20.7.4) Router Settings to use StarLink app without StarLink R
 
 #### EdgeOS / Ubiquity
 
+WARNING: This is probably not what you want, see USG static route example which should be similar to EdgeOS configurations.
+
 These are example entries in `/config/config.boot` that make the following assumptions:
 
 * WAN port is eth4
