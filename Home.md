@@ -16,7 +16,7 @@ Starlink includes Dishy, a wifi router and a PoE injector. In its out of the box
 
 ## GRPC info
 
-Dishy and the router expose GRPC interfaces, 192.168.100.1:9200 and 192.168.1.1:9000 respectively. They share the same GRPC client, but they they do not both implement all the functions. For example, the router implements GetPing(), but Dishy does not. 
+Dishy and the router expose GRPC interfaces, 192.168.100.1:9200 and 192.168.1.1:9000 respectively. They share the same GRPC client, but they do not both implement all the functions. For example, the router implements GetPing(), but Dishy does not. 
 
 ## Networking info
 
@@ -26,7 +26,7 @@ You can use Dishy without the provided wifi router. For example, you could plug 
 
 If you want to use your own router, simply plug the white cable into the WAN port of your router. 
 
-If you would still like to still be able to access the Starlink status page on 192.168.100.1, you will be need to do a little additional configuration and it will likely require a slightly more advanced router than the normal home wifi setup. 
+If you would still like to be able to access the Starlink status page on 192.168.100.1, you will need to do a little additional configuration and it will likely require a slightly more advanced router than the normal home wifi setup. 
 
 In general, you need to make IP address 192.168.100.1 reachable on the WAN port without routing through a gateway. The easiest way to do this on most consumer-grade routers is with a static route, but not all routers support the necessary configuration and the exact instructions will vary by manufacturer and model, but will often be located in an "Advanced" section.
 
